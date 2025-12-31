@@ -1,0 +1,175 @@
+[gd_scene load_steps=14 format=3 uid="uid://cfsahsr1e6rx3"]
+
+[ext_resource type="Script" path="res://menu.gd" id="1_ewgxx"]
+[ext_resource type="FontFile" uid="uid://c4sb5j60xy5t3" path="res://assets/fonts/Teko-SemiBold.ttf" id="2_0nfbk"]
+[ext_resource type="Texture2D" uid="uid://bih5f03ygryeq" path="res://assets/background.png" id="2_hd4bp"]
+[ext_resource type="StyleBox" uid="uid://lqlvp4cgly0y" path="res://assets/neon_theme.tres" id="4_3558n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5potu"]
+font = ExtResource("2_0nfbk")
+font_size = 110
+font_color = Color(1, 1, 0.988235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0soyr"]
+font = ExtResource("2_0nfbk")
+font_size = 110
+font_color = Color(0.698039, 1, 0.988235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7dtb"]
+bg_color = Color(1, 1, 1, 0.196078)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 1, 0.988235, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_g878d"]
+default_font = ExtResource("2_0nfbk")
+Button/styles/normal = SubResource("StyleBoxFlat_k7dtb")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k507v"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgc3l"]
+bg_color = Color(1, 1, 1, 0.196078)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 1, 0.988235, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Animation" id="Animation_1t1of"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TitleGroup:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ci64h"]
+resource_name = "breathe"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TitleGroup:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.1, 0, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.1, 1.1), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jkkqu"]
+_data = {
+"RESET": SubResource("Animation_1t1of"),
+"breathe": SubResource("Animation_ci64h")
+}
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ewgxx")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.533037, 0.533037, 0.533037, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 77.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hd4bp")
+expand_mode = 1
+
+[node name="TitleGroup" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 340.0
+offset_top = 78.0
+offset_right = 813.0
+offset_bottom = 237.0
+pivot_offset = Vector2(236.5, 79.5)
+
+[node name="Label" type="Label" parent="TitleGroup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 8.0
+offset_right = 476.0
+offset_bottom = 167.0
+text = "SUPER PONG"
+label_settings = SubResource("LabelSettings_5potu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="TitleGroup"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 478.0
+offset_bottom = 167.0
+text = "SUPER PONG"
+label_settings = SubResource("LabelSettings_0soyr")
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 282.0
+offset_right = 766.0
+offset_bottom = 389.0
+theme = SubResource("Theme_g878d")
+theme_override_styles/normal = ExtResource("4_3558n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k7dtb")
+text = "START GAME"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 388.0
+offset_top = 433.0
+offset_right = 763.0
+offset_bottom = 540.0
+theme_override_fonts/font = ExtResource("2_0nfbk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k507v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jgc3l")
+text = "QUIT"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_jkkqu")
+}
+autoplay = "breathe"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://cxglrpsrtbg04"]
+
+[ext_resource type="PackedScene" uid="uid://cfsahsr1e6rx3" path="res://menu.tscn" id="1_mui4p"]
+[ext_resource type="FontFile" uid="uid://c4sb5j60xy5t3" path="res://assets/fonts/Teko-SemiBold.ttf" id="2_xeuni"]
+[ext_resource type="StyleBox" uid="uid://lqlvp4cgly0y" path="res://assets/neon_theme.tres" id="3_fm1ge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7dtb"]
+bg_color = Color(1, 1, 1, 0.196078)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 1, 0.988235, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_g878d"]
+default_font = ExtResource("2_xeuni")
+Button/styles/normal = SubResource("StyleBoxFlat_k7dtb")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k507v"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgc3l"]
+bg_color = Color(1, 1, 1, 0.196078)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 1, 0.988235, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MainMenu" instance=ExtResource("1_mui4p")]
+
+[node name="PlayButton" parent="." index="2"]
+visible = false
+offset_left = 433.0
+offset_top = 249.0
+offset_right = 704.0
+offset_bottom = 333.0
+text = "SINGLE PLAYER"
+
+[node name="SinglePlayerButton" type="Button" parent="." index="3"]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 249.0
+offset_right = 704.0
+offset_bottom = 333.0
+theme = SubResource("Theme_g878d")
+theme_override_styles/normal = ExtResource("3_fm1ge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k7dtb")
+text = "SINGLE PLAYER"
+
+[node name="QuitButton" parent="." index="4"]
+visible = false
+offset_left = 433.0
+offset_top = 376.0
+offset_right = 704.0
+offset_bottom = 460.0
+text = "2 - PLAYERS"
+
+[node name="2PlayerButton" type="Button" parent="." index="5"]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 373.0
+offset_right = 704.0
+offset_bottom = 457.0
+theme = SubResource("Theme_g878d")
+theme_override_styles/normal = ExtResource("3_fm1ge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k7dtb")
+text = "2 - PLAYER"
+
+[node name="BackButton" type="Button" parent="." index="6"]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 499.0
+offset_right = 704.0
+offset_bottom = 583.0
+theme_override_fonts/font = ExtResource("2_xeuni")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k507v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jgc3l")
+text = "BACK"
+
+[connection signal="pressed" from="SinglePlayerButton" to="." method="_on_single_player_button_pressed"]
+[connection signal="pressed" from="2PlayerButton" to="." method="_on_player_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

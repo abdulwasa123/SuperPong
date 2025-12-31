@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1ncxddsdq0b7"]
+
+[ext_resource type="PackedScene" uid="uid://da50gmadsy46q" path="res://main.tscn" id="1_3o4wo"]
+[ext_resource type="Script" path="res://Enemy2.gd" id="4_hldlx"]
+[ext_resource type="Texture2D" uid="uid://qivxbvv0yrr7" path="res://assets/enemy.png" id="5_nnot1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r51e8"]
+size = Vector2(23, 119)
+
+[node name="Main" instance=ExtResource("1_3o4wo")]
+
+[node name="Enemy" parent="." index="3"]
+process_mode = 4
+visible = false
+
+[node name="CollisionShape2D" parent="Enemy" index="1"]
+visible = false
+
+[node name="Sprite2D" parent="Enemy" index="2"]
+visible = false
+
+[node name="Enemy2" type="CharacterBody2D" parent="." index="4"]
+process_mode = 1
+position = Vector2(0, 86)
+scale = Vector2(1.00828, 1.08231)
+collision_layer = 2
+script = ExtResource("4_hldlx")
+
+[node name="ColorRect" type="ColorRect" parent="Enemy2" index="0"]
+visible = false
+custom_minimum_size = Vector2(20, 120)
+offset_left = 1118.07
+offset_top = 49.529
+offset_right = 1143.07
+offset_bottom = 311.529
+scale = Vector2(-1.60392, -0.456201)
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2" index="1"]
+position = Vector2(1098.9, 40.6537)
+shape = SubResource("RectangleShape2D_r51e8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy2" index="2"]
+modulate = Color(10, 0, 10, 1)
+texture_filter = 2
+texture_repeat = 1
+position = Vector2(1100.39, 40.9557)
+scale = Vector2(0.216329, 0.25462)
+texture = ExtResource("5_nnot1")

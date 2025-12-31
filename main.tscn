@@ -1,0 +1,340 @@
+[gd_scene load_steps=29 format=3 uid="uid://da50gmadsy46q"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_ka82x"]
+[ext_resource type="Script" path="res://Player.gd" id="1_lhrx8"]
+[ext_resource type="Script" path="res://Ball.gd" id="2_b6hnv"]
+[ext_resource type="Texture2D" uid="uid://bih5f03ygryeq" path="res://assets/background.png" id="2_u7mfg"]
+[ext_resource type="Script" path="res://Enemy.gd" id="2_xa5uc"]
+[ext_resource type="Texture2D" uid="uid://dsoeyc5x4qlrl" path="res://assets/player.png" id="4_jvd7b"]
+[ext_resource type="AudioStream" uid="uid://dussu203suost" path="res://ping-pong-ball-100074 (mp3cut.net).mp3" id="5_gqadm"]
+[ext_resource type="AudioStream" uid="uid://cpuauwdj8g26x" path="res://score-sound.mp3" id="6_vxno4"]
+[ext_resource type="Texture2D" uid="uid://qivxbvv0yrr7" path="res://assets/enemy.png" id="6_x4ff7"]
+[ext_resource type="AudioStream" uid="uid://csv5dxnm3xpnx" path="res://win-sound.mp3" id="7_tmdyf"]
+[ext_resource type="AudioStream" uid="uid://ddp6ls4mknwxw" path="res://lose-sfx-365579.mp3" id="8_0y07s"]
+[ext_resource type="Texture2D" uid="uid://f6w4r3pfrqv6" path="res://assets/ball.png" id="8_4sqdq"]
+[ext_resource type="FontFile" uid="uid://c4sb5j60xy5t3" path="res://assets/fonts/Teko-SemiBold.ttf" id="9_82v5q"]
+[ext_resource type="StyleBox" uid="uid://lqlvp4cgly0y" path="res://assets/neon_theme.tres" id="10_2gl4x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r51e8"]
+size = Vector2(23, 119)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7qehj"]
+radius = 20.025
+
+[sub_resource type="Gradient" id="Gradient_3cmoy"]
+offsets = PackedFloat32Array(0, 0.134078)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p87hf"]
+size = Vector2(1168, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wdlfc"]
+font = ExtResource("9_82v5q")
+font_size = 80
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iddqu"]
+bg_color = Color(1, 1, 1, 0.196078)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 1, 0.988235, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_oybet"]
+default_font = ExtResource("9_82v5q")
+Button/styles/hover = SubResource("StyleBoxFlat_iddqu")
+Button/styles/normal = ExtResource("10_2gl4x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_w0u4o"]
+font = ExtResource("9_82v5q")
+font_size = 80
+
+[sub_resource type="Theme" id="Theme_g5owt"]
+default_font = ExtResource("9_82v5q")
+Button/styles/hover = SubResource("StyleBoxFlat_iddqu")
+Button/styles/normal = ExtResource("10_2gl4x")
+
+[sub_resource type="Theme" id="Theme_lvafe"]
+default_font = ExtResource("9_82v5q")
+Button/styles/hover = SubResource("StyleBoxFlat_iddqu")
+Button/styles/normal = ExtResource("10_2gl4x")
+
+[sub_resource type="Theme" id="Theme_0i68h"]
+default_font = ExtResource("9_82v5q")
+Button/styles/hover = SubResource("StyleBoxFlat_iddqu")
+Button/styles/normal = ExtResource("10_2gl4x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_wln42"]
+font = ExtResource("9_82v5q")
+font_size = 64
+font_color = Color(0.698039, 1, 0.988235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3xdcf"]
+font = ExtResource("9_82v5q")
+font_size = 64
+font_color = Color(0.881076, 0.426764, 0.879625, 1)
+
+[sub_resource type="Environment" id="Environment_5r0fx"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 0.0
+glow_intensity = 1.68
+glow_blend_mode = 1
+glow_hdr_threshold = 0.53
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_ka82x")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = -21.0
+offset_right = 1178.0
+offset_bottom = 741.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_u7mfg")
+expand_mode = 1
+
+[node name="BackgroundLine" type="ColorRect" parent="."]
+offset_left = 575.0
+offset_top = -3.0
+offset_right = 577.0
+offset_bottom = 664.0
+color = Color(1, 1, 1, 0.156863)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+process_mode = 1
+position = Vector2(16, 86)
+collision_layer = 2
+script = ExtResource("1_lhrx8")
+
+[node name="ColorRect" type="ColorRect" parent="Player"]
+visible = false
+custom_minimum_size = Vector2(20, 120)
+offset_left = 10.0
+offset_top = 23.0
+offset_right = 50.0
+offset_bottom = 143.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(29.5, 83.5)
+shape = SubResource("RectangleShape2D_r51e8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+modulate = Color(0, 5, 5, 1)
+texture_filter = 2
+texture_repeat = 1
+position = Vector2(29.5, 84)
+scale = Vector2(0.0255208, 0.0303639)
+texture = ExtResource("4_jvd7b")
+
+[node name="Enemy" type="CharacterBody2D" parent="."]
+process_mode = 1
+position = Vector2(0, 86)
+scale = Vector2(1.00828, 1.08231)
+collision_layer = 2
+script = ExtResource("2_xa5uc")
+
+[node name="ColorRect" type="ColorRect" parent="Enemy"]
+visible = false
+custom_minimum_size = Vector2(20, 120)
+offset_left = 1118.07
+offset_top = 49.529
+offset_right = 1143.07
+offset_bottom = 311.529
+scale = Vector2(-1.60392, -0.456201)
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+position = Vector2(1098.9, 40.6537)
+shape = SubResource("RectangleShape2D_r51e8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+modulate = Color(10, 0, 10, 1)
+texture_filter = 2
+texture_repeat = 1
+position = Vector2(1100.39, 40.9557)
+scale = Vector2(0.216329, 0.25462)
+texture = ExtResource("6_x4ff7")
+
+[node name="Ball" type="CharacterBody2D" parent="."]
+process_mode = 1
+position = Vector2(576, 410)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("2_b6hnv")
+
+[node name="ColorRect" type="ColorRect" parent="Ball"]
+visible = false
+custom_minimum_size = Vector2(10, 10)
+offset_left = -20.0
+offset_top = -18.0
+offset_right = 20.0
+offset_bottom = 22.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ball"]
+position = Vector2(0, 27)
+shape = SubResource("CircleShape2D_7qehj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+texture_filter = 4
+texture_repeat = 1
+position = Vector2(2, 27)
+scale = Vector2(0.11625, 0.116279)
+texture = ExtResource("8_4sqdq")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Ball"]
+texture_filter = 4
+position = Vector2(2, 27)
+amount = 20
+lifetime = 0.5
+texture = ExtResource("8_4sqdq")
+gravity = Vector2(0, 0)
+scale_amount_min = 0.1
+scale_amount_max = 0.12
+color_ramp = SubResource("Gradient_3cmoy")
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(0, 86)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+position = Vector2(584, 0)
+shape = SubResource("RectangleShape2D_p87hf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Wall"]
+position = Vector2(576, 562)
+shape = SubResource("RectangleShape2D_p87hf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameOverScreen" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.501961)
+
+[node name="Message" type="Label" parent="CanvasLayer/GameOverScreen"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 253.0
+offset_right = 1152.0
+offset_bottom = 363.0
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_wdlfc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverScreen"]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 353.0
+offset_right = 629.0
+offset_bottom = 392.0
+theme = SubResource("Theme_oybet")
+text = "Play Again"
+
+[node name="PauseMenu" type="ColorRect" parent="CanvasLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.588235)
+
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu"]
+layout_mode = 0
+offset_left = 413.0
+offset_top = 117.0
+offset_right = 738.0
+offset_bottom = 232.0
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_w0u4o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/PauseMenu"]
+layout_mode = 0
+offset_left = 452.0
+offset_top = 255.0
+offset_right = 702.0
+offset_bottom = 324.0
+theme = SubResource("Theme_g5owt")
+text = "Resume"
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/PauseMenu"]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 354.0
+offset_right = 702.0
+offset_bottom = 419.0
+theme = SubResource("Theme_lvafe")
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/PauseMenu"]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 449.0
+offset_right = 704.0
+offset_bottom = 521.0
+theme = SubResource("Theme_0i68h")
+text = "Quit"
+
+[node name="PlayerScore" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.407216
+anchor_top = -0.016655
+anchor_right = 0.407216
+anchor_bottom = -0.016655
+offset_left = -216.113
+offset_top = 9.34346
+offset_right = -131.113
+offset_bottom = 102.343
+text = "0"
+label_settings = SubResource("LabelSettings_wln42")
+metadata/_edit_use_anchors_ = true
+
+[node name="EnemyScore" type="Label" parent="CanvasLayer"]
+offset_left = 831.0
+offset_top = -3.0
+offset_right = 892.0
+offset_bottom = 90.0
+text = "0"
+label_settings = SubResource("LabelSettings_3xdcf")
+horizontal_alignment = 2
+
+[node name="BounceSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_gqadm")
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_vxno4")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_tmdyf")
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_0y07s")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5r0fx")
+
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/QuitButton" to="." method="_on_quit_button_pressed"]
