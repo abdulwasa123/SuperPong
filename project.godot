@@ -41,3 +41,7 @@ p1_down={
 2d_physics/layer_1="Walls"
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Ball"
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
